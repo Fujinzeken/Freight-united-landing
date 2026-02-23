@@ -1,94 +1,64 @@
+"use client";
+
 export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
-  const quickLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About Us", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Fleet", href: "#fleet" },
-    { name: "Contact", href: "#contact" },
-  ];
-
-  const services = [
-    "Dry Van Shipping",
-    "Nationwide Coverage",
-    "Real-Time Tracking",
-    "24/7 Dispatch",
-    "Insured Freight",
-  ];
-
   return (
-    <footer className="animated-gradient text-white relative overflow-hidden">
-      {/* Dot grid */}
-      <div className="absolute inset-0 dot-grid opacity-20" />
+    <footer className="bg-dark-gradient text-white relative overflow-hidden">
+      {/* Decorative glow */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[150px]" />
 
-      {/* Main footer */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Company */}
-          <div className="lg:col-span-1">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main Footer */}
+        <div className="py-16 grid md:grid-cols-4 gap-10">
+          {/* Brand */}
+          <div className="md:col-span-2">
             <div className="flex items-center gap-2.5 mb-5">
-              <div className="w-9 h-9 bg-primary rounded-lg flex items-center justify-center">
+              <div className="w-9 h-9 bg-gradient-to-br from-primary to-primary-dark rounded-lg flex items-center justify-center shadow-lg shadow-primary/20">
                 <span className="text-white font-black text-sm">FU</span>
               </div>
-              <span className="text-lg font-black">
-                FREIGHT <span className="text-primary-light">UNITED</span>
-              </span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-6">
-              Delivering America&apos;s freight — united. 120+ trucks,
-              coast-to-coast dry van coverage since 2018.
-            </p>
-            <div className="flex items-center gap-2">
-              <div className="relative">
-                <div className="w-2 h-2 bg-green-400 rounded-full" />
-                <div className="absolute inset-0 w-2 h-2 bg-green-400 rounded-full pulse-dot" />
+              <div>
+                <span className="text-lg font-bold">Freight </span>
+                <span className="text-lg font-bold text-primary-light">
+                  United
+                </span>
               </div>
-              <span className="text-sm text-gray-500">24/7 Operations</span>
+            </div>
+            <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-md">
+              Delivering America&apos;s freight — united. 120+ trucks,
+              coast-to-coast dry van coverage since 2018. Built on trust,
+              powered by precision.
+            </p>
+            <div className="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-2">
+              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse-subtle" />
+              <span className="text-xs text-gray-400 font-medium">
+                Dispatch is online now
+              </span>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-black text-sm uppercase tracking-wider mb-5 text-white/70">
-              Quick Links
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-5">
+              Navigation
             </h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
+            <div className="space-y-3">
+              {["About", "Services", "Fleet", "Coverage", "Contact"].map(
+                (link) => (
                   <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-primary-light transition-colors text-sm flex items-center gap-2 group"
+                    key={link}
+                    href={`#${link.toLowerCase()}`}
+                    className="block text-sm text-gray-400 hover:text-primary-light transition-colors"
                   >
-                    <span className="w-1 h-1 bg-primary/40 rounded-full group-hover:bg-primary transition-colors" />
-                    {link.name}
+                    {link}
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="font-black text-sm uppercase tracking-wider mb-5 text-white/70">
-              Services
-            </h4>
-            <ul className="space-y-3">
-              {services.map((service) => (
-                <li key={service}>
-                  <span className="text-gray-400 text-sm flex items-center gap-2">
-                    <span className="w-1 h-1 bg-primary/40 rounded-full" />
-                    {service}
-                  </span>
-                </li>
-              ))}
-            </ul>
+                ),
+              )}
+            </div>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="font-black text-sm uppercase tracking-wider mb-5 text-white/70">
-              Contact Us
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-gray-500 mb-5">
+              Contact
             </h4>
             <div className="space-y-3 text-sm text-gray-400">
               <p>1601 Bond St</p>
@@ -108,21 +78,19 @@ export default function Footer() {
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Bottom bar */}
-      <div className="relative z-10 border-t border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-gray-500 text-sm">
-            &copy; {currentYear} Freight United INC. All rights reserved.
+        {/* Bottom Bar */}
+        <div className="py-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-gray-600">
+            &copy; {new Date().getFullYear()} Freight United INC. All rights
+            reserved.
           </p>
-          <div className="flex gap-6 text-sm text-gray-500">
-            <a href="#" className="hover:text-primary-light transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="hover:text-primary-light transition-colors">
-              Terms of Service
-            </a>
+          <div className="flex items-center gap-4 text-xs text-gray-600">
+            <span>USDOT 2443160</span>
+            <span className="w-1 h-1 bg-primary/30 rounded-full" />
+            <span>MC 842973</span>
+            <span className="w-1 h-1 bg-primary/30 rounded-full" />
+            <span>SCAC FUIB</span>
           </div>
         </div>
       </div>

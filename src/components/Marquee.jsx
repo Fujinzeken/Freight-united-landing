@@ -1,38 +1,26 @@
 "use client";
 
-import { motion } from "framer-motion";
-
-const phrases = [
-  "COAST TO COAST",
-  "•",
-  "120+ TRUCKS",
-  "•",
-  "DRY VAN SHIPPING",
-  "•",
-  "24/7 DISPATCH",
-  "•",
-  "GPS TRACKING",
-  "•",
-  "NATIONWIDE COVERAGE",
-  "•",
-  "SAFE & INSURED",
-  "•",
-  "FMCSA COMPLIANT",
-  "•",
+const badges = [
+  "FMCSA Authorized",
+  "USDOT 2443160",
+  "MC 842973",
+  "Fully Insured",
+  "24/7 Dispatch",
+  "GPS Tracked",
+  "Coast to Coast",
+  "120+ Trucks",
 ];
 
-export default function Marquee() {
+export default function TrustBar() {
   return (
-    <div className="bg-primary py-4 overflow-hidden relative">
+    <div className="bg-white border-b border-gray-100 py-3 overflow-hidden">
       <div className="flex animate-marquee whitespace-nowrap">
-        {[...phrases, ...phrases, ...phrases, ...phrases].map((phrase, i) => (
+        {[...badges, ...badges, ...badges, ...badges].map((badge, i) => (
           <span
             key={i}
-            className={`mx-4 text-sm font-bold tracking-[0.15em] ${
-              phrase === "•" ? "text-white/40" : "text-white"
-            }`}
+            className="mx-6 text-xs font-semibold tracking-widest uppercase text-gray-400"
           >
-            {phrase}
+            {badge}
           </span>
         ))}
       </div>

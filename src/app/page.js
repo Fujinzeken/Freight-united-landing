@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
+import TrustBar from "@/components/Marquee";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import Fleet from "@/components/Fleet";
@@ -14,10 +14,8 @@ export default function Home() {
     <>
       <Navbar />
       <main>
-        <div className="bg-primary">
-          <Hero />
-          <Marquee />
-        </div>
+        <Hero />
+        <TrustBar />
         <About />
         <Services />
         <Fleet />
